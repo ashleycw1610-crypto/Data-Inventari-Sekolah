@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Tugas Kelas X.2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 50%, #ff69b4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animasi Love Hearts */
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            animation: float 8s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            left: -15px;
+        }
+
+        .heart:after {
+            top: -15px;
+        }
+
+        @keyframes float {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(45deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(45deg);
+            }
+        }
+
+        /* Saturnus dengan Ribbon */
+        .saturn {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            animation: orbit 15s linear infinite;
+        }
+
+        .saturn-body {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+        }
+
+        .saturn-ring {
+            width: 120px;
+            height: 40px;
+            border: 8px solid rgba(255, 182, 193, 0.8);
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            transform: rotateX(75deg);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 60px;
+        }
+
+        .ribbon-left,
+        .ribbon-right {
+            position: absolute;
+            width: 25px;
+            height: 50px;
+            background: #ff1493;
+        }
+
+        .ribbon-left {
+            left: 0;
+            transform: skewY(10deg);
+            border-radius: 0 0 0 10px;
+        }
+
+        .ribbon-right {
+            right: 0;
+            transform: skewY(-10deg);
+            border-radius: 0 0 10px 0;
+        }
+
+        .ribbon-tail-left,
+        .ribbon-tail-right {
+            position: absolute;
+            top: 40px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .ribbon-tail-left {
+            left: 5px;
+            border-width: 20px 10px 0 0;
+            border-color: #ff1493 transparent transparent transparent;
+        }
+
+        .ribbon-tail-right {
+            right: 5px;
+            border-width: 20px 0 0 10px;
+            border-color: #ff1493 transparent transparent transparent;
+        }
+
+        @keyframes orbit {
+            0% {
+                top: 10%;
+                right: 10%;
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                top: 80%;
+                right: 20%;
+                transform: rotate(90deg) scale(0.8);
+            }
+            50% {
+                top: 70%;
+                right: 80%;
+                transform: rotate(180deg) scale(1);
+            }
+            75% {
+                top: 20%;
+                right: 90%;
+                transform: rotate(270deg) scale(0.9);
+            }
+            100% {
+                top: 10%;
+                right: 10%;
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        /* Portal Container */
+        .portal-container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 60px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: portalAppear 1s ease-out;
+            border: 5px solid #ffb6c1;
+        }
+
+        @keyframes portalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .portal-button {
+            padding: 18px 45px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .btn-kuesioner {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+        }
+
+        .btn-wawancara {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+            color: white;
+        }
+
+        .portal-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.5);
+        }
+
+        .portal-button:active {
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: #ff69b4;
+            font-size: 0.9em;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hearts Animation -->
+    <div class="hearts-container"></div>
+
+    <!-- Saturn with Ribbon -->
+    <div class="saturn">
+        <div class="ribbon">
+            <div class="ribbon-left"></div>
+            <div class="ribbon-right"></div>
+            <div class="ribbon-tail-left"></div>
+            <div class="ribbon-tail-right"></div>
+        </div>
+        <div class="saturn-body"></div>
+        <div class="saturn-ring"></div>
+    </div>
+
+    <!-- Portal -->
+    <div class="portal-container">
+        <h1>PORTAL TUGAS KELAS X.2</h1>
+        <div class="button-container">
+            <button class="portal-button btn-kuesioner" onclick="alert('Membuka Kuesioner...')">Kuesioner</button>
+            <button class="portal-button btn-wawancara" onclick="alert('Membuka Wawancara...')">Wawancara</button>
+        </div>
+        <div class="copyright">© Ashley 2025</div>
+    </div>
+
+    <script>
+        // Generate floating hearts
+        const heartsContainer = document.querySelector('.hearts-container');
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            
+            const size = Math.random() * 20 + 20;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+            
+            heartsContainer.appendChild(heart);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 800);
+        
+        // Create initial hearts
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+    </script>
+</body>
+</html
